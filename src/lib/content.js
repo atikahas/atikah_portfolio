@@ -174,7 +174,7 @@ export const experience = [
 	{
 		company: 'AGA Touch (M) Sdn Bhd',
 		location: 'Shah Alam, Selangor',
-		role: 'Software Developer, IT Technical',
+		role: 'Software Developer',
 		period: '2021-09 → now',
 		points: [
 			'Builds generative AI, RAG, and data products for election, healthcare, infrastructure, and contractor clients.',
@@ -233,7 +233,7 @@ export const profile = {
 
 export const resumeSkills = [
 	{ group: 'AI & LLM', items: 'Generative AI, Large Language Models (LLM), Retrieval-Augmented Generation (RAG), prompt engineering, Gemini, Veo, Google Text-to-Speech, OpenAI, Ollama, Claude Code, Windsurf' },
-	{ group: 'Backend', items: 'PHP, Laravel 7–13 (Livewire, Filament, Inertia), Python, REST APIs, Supabase, job queues, MySQL' },
+	{ group: 'Backend', items: 'PHP, Laravel 7–13 (Livewire, Filament, Inertia), Python (intermediate), REST APIs, Supabase, job queues, MySQL' },
 	{ group: 'Frontend', items: 'JavaScript, TypeScript, Svelte 5, SvelteKit, React 19, HTML, CSS, Tailwind CSS, Bootstrap' },
 	{ group: 'Cloud & DevOps', items: 'Cloudflare (Workers, Pages, R2, Workers AI, Vectorize), Apache, Linux, Docker, Git, n8n, Postman' },
 	{ group: 'Data & Visualisation', items: 'Metabase, D3.js, Highcharts, Chart.js, Power BI, Looker Studio, Leaflet' },
