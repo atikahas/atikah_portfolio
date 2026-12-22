@@ -3,7 +3,7 @@
 //   npm run cv
 //
 // Steps: build the site → serve it with `vite preview` → print each page to PDF
-// → build again so build/ ships the fresh PDFs. Set CHROME_PATH if Chrome lives
+// → build again so build/ ships the fresh PDFs → run the ATS check. Set CHROME_PATH if Chrome lives
 // somewhere unusual.
 
 import { spawn, execFileSync } from 'node:child_process';
@@ -65,3 +65,11 @@ try {
 }
 
 run('npx', ['vite', 'build']);
+
+// ATS readiness check (needs python3 + pypdf). Skipped with a note if unavailable.
+try {
+	execFileSync('python3', ['scripts/check-cv.py'], { stdio: 'inherit' });
+} catch (err) {
+	if (err.status === 2 || err.code === 'ENOENT') console.warn('ATS check skipped: install pypdf (python3 -m pip install pypdf) to enable it.');
+	else process.exitCode = 1;
+}

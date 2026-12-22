@@ -61,7 +61,7 @@ export const caseStudies = [
 		role: '',
 		period: '',
 		team: 'with UTM',
-		cv: 'Chatbot that answers from halal and official-procedure documents with cited sources, built with UTM. UTM designed the self-hosted pipeline (hybrid BM25 + vector search, RRF, reranking on Qdrant and Ollama); I proposed and built the serverless Cloudflare option (R2 → Workers AI → Vectorize).',
+		cv: 'Chatbot that answers from halal and official-procedure documents with cited sources, built with UTM. UTM designed the self-hosted pipeline (hybrid BM25 + vector search, RRF, reranking on Qdrant and Ollama); I proposed and built the serverless Cloudflare option (R2, Workers AI, and Vectorize).',
 		kicker: 'Retrieval-augmented chatbot · In collaboration with UTM',
 		host: 'manahalal.com/knowledge',
 		link: 'https://manahalal.com/knowledge',
@@ -225,12 +225,12 @@ export const profile = {
 };
 
 export const resumeSkills = [
-	{ group: 'AI & LLM', items: 'Gemini, Veo, Google TTS, RAG (Qdrant, Cloudflare Vectorize), Workers AI, Ollama, OpenAI, Claude Code' },
-	{ group: 'Backend', items: 'PHP / Laravel 12–13 (Livewire, Filament, Inertia), Python (FastAPI), REST APIs, queues, MySQL' },
-	{ group: 'Frontend', items: 'SvelteKit / Svelte 5, React 19, TypeScript, Tailwind CSS v4, shadcn/ui' },
-	{ group: 'Cloud & DevOps', items: 'Cloudflare Workers, Pages, R2, Workers AI, Vectorize, Docker, Git' },
-	{ group: 'Data & Visualisation', items: 'D3, Leaflet, Metabase, Highcharts, SQL, Python' },
-	{ group: 'Product & Security', items: 'Stripe payments, RBAC, audit logs, 2FA and passkeys, PDF generation, user training' }
+	{ group: 'AI & LLM', items: 'Generative AI, Large Language Models (LLM), Retrieval-Augmented Generation (RAG), prompt engineering, Gemini, Veo, Google Text-to-Speech, OpenAI, Ollama, Claude Code' },
+	{ group: 'Backend', items: 'PHP, Laravel 12–13 (Livewire, Filament, Inertia), Python, FastAPI, REST APIs, job queues, MySQL' },
+	{ group: 'Frontend', items: 'JavaScript, TypeScript, Svelte 5, SvelteKit, React 19, HTML, CSS, Tailwind CSS, shadcn/ui' },
+	{ group: 'Cloud & DevOps', items: 'Cloudflare (Workers, Pages, R2, Workers AI, Vectorize), Qdrant, Docker, Git' },
+	{ group: 'Data & Visualisation', items: 'D3.js, Leaflet, Metabase, Highcharts, Python, dashboards and reporting' },
+	{ group: 'Product & Security', items: 'Stripe payments, role-based access control (RBAC), audit logs, two-factor authentication (2FA), passkeys, PDF generation' }
 ];
 
 export const languages = 'Malay (native), English (professional)';

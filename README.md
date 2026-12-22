@@ -40,7 +40,19 @@ The resume (`/resume`, 1 page) and the CV (`/cv`, 2 pages) use the same data as 
 npm run cv        # builds the site, prints /resume and /cv to static/*.pdf, then rebuilds
 ```
 
-The portfolio hero links to `static/resume.pdf` and `static/cv.pdf`. The PDFs are single-column text, so ATS parsers can read them.
+The portfolio hero links to `static/resume.pdf` and `static/cv.pdf`.
+
+### ATS check
+
+`npm run cv` finishes with an ATS readiness check, which you can also run on its own with `npm run cv:check`. It needs Python with pypdf (`python3 -m pip install pypdf`). It extracts the PDF text the way applicant tracking systems do and fails if any of these break:
+
+- The resume is longer than 1 page.
+- A font is not embedded, or is Type 3. Variable web fonts print as Type 3 and extract with broken spacing, which is why the resume bundles static IBM Plex files from `@fontsource`.
+- The name, email, LinkedIn or WhatsApp username does not come out intact.
+- A standard heading is missing (Summary, Skills, Work Experience, Projects, Education).
+- Work dates are not in the `Mon YYYY – Present` form.
+
+The layout follows common ATS guidance: one column, contact details in the body (not in a page header), plain section names, job title, company and dates on separate lines, and acronyms spelled out once, e.g. "Retrieval-Augmented Generation (RAG)".
 
 ## Before going live
 
