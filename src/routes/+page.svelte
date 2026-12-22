@@ -75,7 +75,7 @@
 
 	const terminal = [
 		{ cmd: 'whoami', out: 'nurfatin atikah · software developer' },
-		{ cmd: 'cat stack.txt', out: 'laravel  sveltekit  react  cloudflare  python' },
+		{ cmd: 'cat stack.txt', out: 'laravel  sveltekit  react  cloudflare  tailwind' },
 		{ cmd: 'ls ai/', out: 'gemini/  veo/  rag/  workers-ai/  claude-code/' },
 		{ cmd: 'status', out: 'remote-ready · MY / SEA', ok: true }
 	];

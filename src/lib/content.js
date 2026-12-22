@@ -26,7 +26,7 @@ export const skills = [
 		title: 'RAG & LLM Systems',
 		description:
 			'Chatbots that answer from document archives and cite sources. Self-hosted with hybrid retrieval and reranking, or serverless on Cloudflare: upload to R2, embed with Workers AI, search with Vectorize. OCR for scanned Malay and English PDFs.',
-		tools: ['Python', 'FastAPI', 'Qdrant', 'Ollama', 'Workers AI', 'Vectorize', 'OpenAI', 'Gemini']
+		tools: ['Workers AI', 'Vectorize', 'R2', 'Qdrant', 'Ollama', 'OpenAI', 'Gemini']
 	},
 	{
 		title: 'AI-Assisted Development & Automation',
@@ -71,7 +71,7 @@ export const caseStudies = [
 		built:
 			'A chatbot that answers from official documents and cites its sources, built with Universiti Teknologi Malaysia (UTM). UTM proposed a self-hosted pipeline: keyword and vector search run side by side, results are fused and reranked, and a local model writes the answer. I proposed and built a second, serverless option on Cloudflare: upload documents to R2, and a Worker extracts the text, embeds it with Workers AI, and indexes it in Vectorize, one index per topic. No servers to run.',
 		signals: ['Collaboration with UTM', 'Proposed and built: serverless on Cloudflare', 'OCR for scanned Malay PDFs'],
-		stack: ['Python', 'FastAPI', 'Qdrant', 'Ollama', 'React', 'Cloudflare Workers', 'Workers AI', 'Vectorize', 'R2']
+		stack: ['Cloudflare Workers', 'Workers AI', 'Vectorize', 'R2', 'TypeScript', 'Qdrant', 'Ollama']
 	},
 	{
 		name: 'SenangViral',
@@ -167,7 +167,7 @@ export const caseStudies = [
 
 export const moreWork = [
 	{ name: 'AGA Group website', what: 'Designed and maintain the group’s corporate website', stack: 'Laravel 12 · Tailwind · Cloudflare', link: 'https://agagroup.my' },
-	{ name: 'Aman Rimba website', what: 'Designed and maintain the website for a private residential estate', stack: 'Design · maintenance', link: 'https://amanrimba.com' },
+	{ name: 'Aman Rimba website', what: 'Designed and maintain the website for a private residential estate', stack: 'Laravel · Cloudflare', link: 'https://amanrimba.com' },
 	{ name: 'Pavement asset management', what: 'Phase 1 system mockups for a public works agency: inspection forms, routines, and condition bands', stack: 'SvelteKit · React · shadcn' },
 	{ name: 'Magnus SSO', what: 'Single sign-on and CRUD admin builder for internal apps', stack: 'Laravel 12 · Laratrust' }
 ];
@@ -236,7 +236,7 @@ export const profile = {
 
 export const resumeSkills = [
 	{ group: 'AI & LLM', items: 'Generative AI, Large Language Models (LLM), Retrieval-Augmented Generation (RAG), prompt engineering, Gemini, Veo, Google Text-to-Speech, OpenAI, Ollama, Claude Code, Windsurf' },
-	{ group: 'Backend', items: 'PHP, Laravel 7–13 (Livewire, Filament, Inertia), Python (intermediate), REST APIs, Supabase, job queues, MySQL' },
+	{ group: 'Backend', items: 'PHP, Laravel 7–13 (Livewire, Filament, Inertia), REST APIs, Supabase, job queues, MySQL, Python (intermediate)' },
 	{ group: 'Frontend', items: 'JavaScript, TypeScript, Svelte 5, SvelteKit, React 19, HTML, CSS, Tailwind CSS, Bootstrap' },
 	{ group: 'Cloud & DevOps', items: 'Cloudflare (Workers, Pages, R2, Workers AI, Vectorize), Apache, Linux, Docker, Git, n8n' },
 	{ group: 'Data & Visualisation', items: 'Metabase, D3.js, Highcharts, Chart.js, Power BI, Looker Studio, Leaflet' },
