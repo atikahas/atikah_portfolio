@@ -82,6 +82,8 @@
 					<dt>{s.group}:</dt>
 					<dd>{s.items}</dd>
 				{/each}
+				<dt>Languages:</dt>
+				<dd>{languages}</dd>
 			</dl>
 		</section>
 
@@ -93,7 +95,7 @@
 						<h3>{role.role}</h3>
 						<span class="when">{period(role.period)}</span>
 					</div>
-					<p class="org">{role.company}</p>
+					<p class="org">{role.company}{role.location ? ` | ${role.location}` : ''}</p>
 					<ul>
 						{#each role.points as pt}<li>{plain(pt)}</li>{/each}
 					</ul>
@@ -156,10 +158,6 @@
 			{/each}
 		</section>
 
-		<section>
-			<h2>Languages</h2>
-			<p>{languages}</p>
-		</section>
 	</article>
 </div>
 
@@ -195,7 +193,7 @@
 		background: #fff;
 		color: var(--ink);
 		font-family: 'Resume Sans', Arial, Helvetica, sans-serif;
-		font-size: 9.2pt;
+		font-size: 9pt;
 		line-height: 1.33;
 		box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
 		font-variant-ligatures: none;

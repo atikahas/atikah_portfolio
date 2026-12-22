@@ -31,8 +31,8 @@ export const skills = [
 	{
 		title: 'AI-Assisted Development & Automation',
 		description:
-			'Works daily with Claude Code, using repo-level agent guidelines to move from mockup to production faster. Automates screenshots, PDF reports, and slide decks straight from the codebase.',
-		tools: ['Claude Code', 'CLAUDE.md', 'Puppeteer', 'dompdf', 'pptxgenjs']
+			'Works daily with Claude Code, using repo-level agent guidelines to move from mockup to production faster. Automates data workflows with n8n, and generates screenshots, PDF reports, and slide decks straight from the codebase.',
+		tools: ['Claude Code', 'Windsurf', 'n8n', 'Puppeteer', 'dompdf', 'pptxgenjs']
 	},
 	{
 		title: 'Full-Stack Web',
@@ -173,20 +173,27 @@ export const moreWork = [
 export const experience = [
 	{
 		company: 'AGA Touch (M) Sdn Bhd',
+		location: 'Shah Alam, Selangor',
 		role: 'Software Developer, IT Technical',
 		period: '2021-09 → now',
 		points: [
 			'Builds generative AI, RAG, and data products for election, healthcare, infrastructure, and contractor clients.',
+			'Automated data collection and sync across multiple sources with n8n, cutting manual data handling.',
 			'Migrated core platforms from Laravel 7 to 12 and introduced modular security patterns.',
-			'Rolled out dashboards and training for election, charity, and tender teams across Southeast Asia.',
-			'Took part in the ASEAN GeoAI Fusion 2026 bootcamp.'
+			'Integrated APIs (NewsAPI, Google Maps) with token-based auth, and Supabase for real-time sync and sign-in.',
+			'Rolled out Metabase, D3.js, and Highcharts dashboards and training for election, charity, and tender teams across Southeast Asia.'
 		]
 	},
 	{
 		company: 'G3 Global Berhad',
+		location: 'Shah Alam, Selangor',
 		role: 'Data Analyst Intern',
 		period: '2021-03 → 2021-08',
-		points: ['Prepared executive dashboards using Python, SQL, and Metabase.', 'Supported Laravel-based initiatives with workflow reviews and QA.']
+		points: [
+			'Scraped and preprocessed market and internal data with Python and SQL.',
+			'Built executive dashboards in Metabase and Google Data Studio.',
+			'Helped build and test Laravel applications, from user-flow planning and database modelling to QA, in Agile sprints.'
+		]
 	}
 ];
 
@@ -221,16 +228,16 @@ export const profile = {
 	title: 'Full-Stack & AI Developer',
 	location: 'Klang, Selangor, Malaysia',
 	summary:
-		'Full-stack developer with 5+ years shipping production systems for civic, healthcare, and enterprise teams. Builds generative AI products (Gemini, Veo, Google TTS), RAG chatbots that run self-hosted or serverless on Cloudflare, and the Laravel and SvelteKit platforms around them. Works daily with Claude Code, and owns delivery from discovery and architecture through deployment and user training.'
+		'Full-stack developer with 5+ years shipping production systems for civic, healthcare, and enterprise teams. Builds generative AI products, RAG chatbots (self-hosted or serverless on Cloudflare), and the Laravel and SvelteKit platforms around them, and owns delivery from discovery and architecture to deployment and user training. Works daily with Claude Code.'
 };
 
 export const resumeSkills = [
-	{ group: 'AI & LLM', items: 'Generative AI, Large Language Models (LLM), Retrieval-Augmented Generation (RAG), prompt engineering, Gemini, Veo, Google Text-to-Speech, OpenAI, Ollama, Claude Code' },
-	{ group: 'Backend', items: 'PHP, Laravel 12–13 (Livewire, Filament, Inertia), Python, FastAPI, REST APIs, job queues, MySQL' },
-	{ group: 'Frontend', items: 'JavaScript, TypeScript, Svelte 5, SvelteKit, React 19, HTML, CSS, Tailwind CSS, shadcn/ui' },
-	{ group: 'Cloud & DevOps', items: 'Cloudflare (Workers, Pages, R2, Workers AI, Vectorize), Qdrant, Docker, Git' },
-	{ group: 'Data & Visualisation', items: 'D3.js, Leaflet, Metabase, Highcharts, Python, dashboards and reporting' },
-	{ group: 'Product & Security', items: 'Stripe payments, role-based access control (RBAC), audit logs, two-factor authentication (2FA), passkeys, PDF generation' }
+	{ group: 'AI & LLM', items: 'Generative AI, Large Language Models (LLM), Retrieval-Augmented Generation (RAG), prompt engineering, Gemini, Veo, Google Text-to-Speech, OpenAI, Ollama, Claude Code, Windsurf' },
+	{ group: 'Backend', items: 'PHP, Laravel 7–13 (Livewire, Filament, Inertia), Python, REST APIs, Supabase, job queues, MySQL' },
+	{ group: 'Frontend', items: 'JavaScript, TypeScript, Svelte 5, SvelteKit, React 19, HTML, CSS, Tailwind CSS, Bootstrap' },
+	{ group: 'Cloud & DevOps', items: 'Cloudflare (Workers, Pages, R2, Workers AI, Vectorize), Apache, Linux, Docker, Git, n8n, Postman' },
+	{ group: 'Data & Visualisation', items: 'Metabase, D3.js, Highcharts, Chart.js, Power BI, Looker Studio, Leaflet' },
+	{ group: 'Product & Security', items: 'Stripe payments, role-based access control (RBAC), audit logs, 2FA, passkeys, PDF generation' }
 ];
 
 export const languages = 'Malay (native), English (professional)';

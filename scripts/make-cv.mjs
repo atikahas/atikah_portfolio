@@ -7,8 +7,9 @@
 // somewhere unusual.
 
 import { spawn, execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 
 const PORT = 4791;
 const BASE = `http://localhost:${PORT}`;
@@ -46,22 +47,37 @@ async function waitFor(url, tries = 40) {
 
 run('npx', ['vite', 'build']);
 
-const preview = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' });
+const profileDir = mkdtempSync(join(tmpdir(), 'cv-chrome-'));
+// detached → own process group, so killing it also stops the vite child that npx starts.
+const preview = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore', detached: true });
 try {
 	await waitFor(`${BASE}/cv`);
 	for (const { route, out } of docs) {
-		run(chrome, [
+		const args = [
 			'--headless=new',
 			'--disable-gpu',
+			'--no-first-run',
 			'--no-pdf-header-footer',
 			'--virtual-time-budget=8000',
+			// Own throwaway profile, so a Chrome window that is already open can't collide with it.
+			`--user-data-dir=${profileDir}`,
 			`--print-to-pdf=${resolve(out)}`,
 			`${BASE}${route}`
-		]);
+		];
+		// Headless Chrome on macOS occasionally exits non-zero on start-up; one retry covers it.
+		try {
+			execFileSync(chrome, args, { stdio: 'ignore' });
+		} catch {
+			await new Promise((r) => setTimeout(r, 1000));
+			execFileSync(chrome, args, { stdio: 'inherit' });
+		}
 		console.log(`✓ ${out}`);
 	}
 } finally {
-	preview.kill();
+	try {
+		process.kill(-preview.pid);
+	} catch {}
+	rmSync(profileDir, { recursive: true, force: true });
 }
 
 run('npx', ['vite', 'build']);

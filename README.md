@@ -12,8 +12,8 @@ npm run dev
 ## Build
 
 ```sh
-npm run build     # writes static files to build/
-npm run preview   # serves build/ locally
+npm run build     # writes the site to .svelte-kit/cloudflare
+npm run preview   # serves the built site locally
 ```
 
 The site uses `@sveltejs/adapter-cloudflare` and prerenders every page. The output goes to `.svelte-kit/cloudflare`.
