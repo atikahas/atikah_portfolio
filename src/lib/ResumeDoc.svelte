@@ -185,7 +185,7 @@
 	.doc {
 		--ink: #111827;
 		--muted: #4b5563;
-		--accent: #b45309;
+		--accent: #1e3a8a; /* navy: stays dark in grayscale print */
 		--rule: #e5e7eb;
 		box-sizing: border-box;
 		max-width: 210mm;

@@ -1,12 +1,14 @@
-import adapter from '@sveltejs/adapter-static';
+import adapter from '@sveltejs/adapter-cloudflare';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
 	kit: {
-		// The portfolio is fully static: `npm run build` writes plain
-		// HTML/CSS/JS to build/, which any static host can serve
-		// (Cloudflare Pages, GitHub Pages, Netlify).
-		adapter: adapter({ pages: 'build', assets: 'build', fallback: undefined, strict: true }),
+		// Deployed on Cloudflare Pages (atikah-portfolio.pages.dev), which builds
+		// from GitHub on every push to main. adapter-cloudflare writes to
+		// .svelte-kit/cloudflare, the output directory of the Pages SvelteKit
+		// preset. Every route is prerendered (src/routes/+layout.js), so the site
+		// is served as static files.
+		adapter: adapter(),
 		prerender: {
 			handleHttpError: ({ path, message }) => {
 				// static/resume.pdf and static/cv.pdf are produced by `npm run cv`,

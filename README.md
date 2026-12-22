@@ -16,20 +16,15 @@ npm run build     # writes static files to build/
 npm run preview   # serves build/ locally
 ```
 
-The site uses `@sveltejs/adapter-static` and prerenders every page, so any static host can serve `build/`.
+The site uses `@sveltejs/adapter-cloudflare` and prerenders every page. The output goes to `.svelte-kit/cloudflare`.
 
-## Deploy to Cloudflare Pages
+## Deploy
 
-Option 1, from the Cloudflare dashboard: connect this repo and use these settings:
-- Framework preset: SvelteKit
-- Build command: `npm run build`
-- Output directory: `build`
-
-Option 2, from the CLI:
+The site is live at **https://atikah-portfolio.pages.dev**. The Cloudflare Pages project is connected to this GitHub repo, so every push to `main` deploys automatically.
 
 ```sh
-npm run build
-npx wrangler pages deploy build --project-name atikah-portfolio
+npm run cv        # regenerate the resume/CV PDFs if content changed
+git push origin main
 ```
 
 ## Resume and CV
@@ -60,7 +55,7 @@ Edit `src/lib/content.js`:
 
 | Field | What it does |
 | --- | --- |
-| `SITE_URL` | Your domain, e.g. `https://atikah.dev`. LinkedIn and WhatsApp need an absolute URL to show the `static/og.png` preview. It is also printed on the resume. |
+| `SITE_URL` | Set to `https://atikah-portfolio.pages.dev`. It is used for the link-preview image and printed on the resume and CV. |
 | `CV_URL` / `RESUME_URL` | The download buttons. Set either to `''` to hide it. |
 | `role` / `period` / `team` on each case study | Leave them empty to hide them. Fill them in to show the line on the site and on the resume. Look for `TODO(Atikah)`. |
 
