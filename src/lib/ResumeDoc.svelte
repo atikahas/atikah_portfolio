@@ -29,6 +29,9 @@
 	const resumeProjects = ['RAG Halal Assistant', 'SenangViral', 'AskDoctor'];
 	const projects = full ? caseStudies : caseStudies.filter((p) => resumeProjects.includes(p.name));
 
+	// On the 1-page resume, the websites flagged `resume: true` in moreWork become one AGA bullet.
+	const resumeSites = moreWork.filter((w) => w.resume && w.link);
+
 	const contactLabel = { email: 'Email', whatsapp: 'WhatsApp', linkedin: 'LinkedIn', portfolio: 'Portfolio' };
 	const contacts = [
 		...contactLinks.map((c) => ({ label: contactLabel[c.label] ?? c.label, value: c.value, href: c.href })),
@@ -102,6 +105,13 @@
 					<p class="org">{role.company}{role.location ? ` | ${role.location}` : ''}</p>
 					<ul>
 						{#each full ? role.points : role.points.slice(0, ri === 0 ? 4 : 2) as pt}<li>{plain(pt)}</li>{/each}
+						{#if !full && ri === 0 && resumeSites.length}
+							<li>
+								Designed and maintain corporate websites:
+								{#each resumeSites as w, i}<a href={w.link}>{w.link.replace(/^https?:\/\//, '')}</a>{i < resumeSites.length - 2 ? ', ' : i === resumeSites.length - 2 ? ' and ' : ''}{/each}
+								(Laravel).
+							</li>
+						{/if}
 					</ul>
 				</div>
 			{/each}
