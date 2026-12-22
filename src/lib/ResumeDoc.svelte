@@ -24,8 +24,8 @@
 		.map(([family, src, weight]) => `@font-face{font-family:'${family}';src:url(${src}) format('woff2');font-weight:${weight};font-style:normal;font-display:block}`)
 		.join('');
 
-	// The resume keeps the four projects that best show range; the CV lists all of them.
-	const resumeProjects = ['RAG Halal Assistant', 'SenangViral', 'AskDoctor', 'JomPantau'];
+	// The resume keeps three projects so it fits one page at a readable size; the CV lists all of them.
+	const resumeProjects = ['RAG Halal Assistant', 'SenangViral', 'AskDoctor'];
 	const projects = full ? caseStudies : caseStudies.filter((p) => resumeProjects.includes(p.name));
 
 	const contactLabel = { email: 'Email', whatsapp: 'WhatsApp', linkedin: 'LinkedIn', portfolio: 'Portfolio' };
@@ -89,7 +89,7 @@
 
 		<section>
 			<h2>Work Experience</h2>
-			{#each experience as role}
+			{#each experience as role, ri}
 				<div class="item">
 					<div class="row">
 						<h3>{role.role}</h3>
@@ -97,7 +97,7 @@
 					</div>
 					<p class="org">{role.company}{role.location ? ` | ${role.location}` : ''}</p>
 					<ul>
-						{#each role.points as pt}<li>{plain(pt)}</li>{/each}
+						{#each full ? role.points : role.points.slice(0, ri === 0 ? 4 : 2) as pt}<li>{plain(pt)}</li>{/each}
 					</ul>
 				</div>
 			{/each}
@@ -173,7 +173,7 @@
 
 	@page {
 		size: A4;
-		margin: 11mm 14mm;
+		margin: 10mm 13mm;
 	}
 
 	.screen {
@@ -182,19 +182,19 @@
 
 	.doc {
 		--ink: #111827;
-		--muted: #4b5563;
+		--muted: #374151;
 		--accent: #1e3a8a; /* navy: stays dark in grayscale print */
 		--rule: #e5e7eb;
 		box-sizing: border-box;
 		max-width: 210mm;
 		min-height: 297mm;
 		margin: 0 auto;
-		padding: 11mm 14mm;
+		padding: 10mm 13mm;
 		background: #fff;
 		color: var(--ink);
 		font-family: 'Resume Sans', Arial, Helvetica, sans-serif;
-		font-size: 9pt;
-		line-height: 1.33;
+		font-size: 10pt;
+		line-height: 1.3;
 		box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
 		font-variant-ligatures: none;
 	}
@@ -224,13 +224,13 @@
 	}
 	h1 {
 		margin: 0;
-		font-size: 21pt;
+		font-size: 22pt;
 		font-weight: 600;
 		line-height: 1.1;
 	}
 	.title {
 		margin: 4px 0 0;
-		font-size: 11pt;
+		font-size: 12pt;
 		color: var(--accent);
 		font-weight: 600;
 	}
@@ -242,7 +242,7 @@
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		font-size: 8.8pt;
+		font-size: 9.6pt;
 		text-align: right;
 		white-space: nowrap;
 	}
@@ -256,12 +256,12 @@
 	}
 
 	section {
-		margin-top: 8px;
+		margin-top: 7px;
 	}
 	h2 {
 		margin: 0 0 4px;
 		padding-bottom: 2px;
-		font-size: 8.8pt;
+		font-size: 9.8pt;
 		font-weight: 700;
 		text-transform: uppercase;
 		color: var(--accent);
@@ -269,7 +269,7 @@
 	}
 	h3 {
 		margin: 0;
-		font-size: 9.8pt;
+		font-size: 10.6pt;
 		font-weight: 600;
 	}
 	p {
@@ -298,19 +298,19 @@
 	}
 	.when {
 		flex-shrink: 0;
-		font-size: 8.8pt;
+		font-size: 9.6pt;
 		color: var(--muted);
 	}
 	.item + .item {
 		margin-top: 4px;
 	}
 	.meta {
-		font-size: 8.6pt;
+		font-size: 9.4pt;
 		color: var(--accent);
 	}
 	.stack {
 		font-family: 'Resume Mono', monospace;
-		font-size: 7.8pt;
+		font-size: 8.8pt;
 		color: var(--muted);
 	}
 

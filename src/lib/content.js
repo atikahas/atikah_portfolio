@@ -179,9 +179,10 @@ export const experience = [
 		points: [
 			'Builds generative AI, RAG, and data products for election, healthcare, infrastructure, and contractor clients.',
 			'Automated data collection and sync across multiple sources with n8n, cutting manual data handling.',
-			'Migrated core platforms from Laravel 7 to 12 and introduced modular security patterns.',
 			'Integrated APIs (NewsAPI, Google Maps) with token-based auth, and Supabase for real-time sync and sign-in.',
-			'Rolled out Metabase, D3.js, and Highcharts dashboards and training for election, charity, and tender teams across Southeast Asia.'
+			'Rolled out Metabase, D3.js, and Highcharts dashboards and training for election, charity, and tender teams across Southeast Asia.',
+			// Points after the first four appear on the CV and portfolio, not the 1-page resume.
+			'Migrated core platforms from Laravel 7 to 12 and introduced modular security patterns.'
 		]
 	},
 	{
@@ -228,16 +229,16 @@ export const profile = {
 	title: 'Full-Stack & AI Developer',
 	location: 'Klang, Selangor, Malaysia',
 	summary:
-		'Full-stack developer with 5+ years shipping production systems for civic, healthcare, and enterprise teams. Builds generative AI products, RAG chatbots (self-hosted or serverless on Cloudflare), and the Laravel and SvelteKit platforms around them, and owns delivery from discovery and architecture to deployment and user training. Works daily with Claude Code.'
+		'Full-stack developer with 5+ years shipping production systems for civic, healthcare, and enterprise teams. Builds generative AI products, RAG chatbots (self-hosted or serverless on Cloudflare), and the Laravel and SvelteKit platforms around them, and owns delivery from discovery and architecture to deployment and user training.'
 };
 
 export const resumeSkills = [
 	{ group: 'AI & LLM', items: 'Generative AI, Large Language Models (LLM), Retrieval-Augmented Generation (RAG), prompt engineering, Gemini, Veo, Google Text-to-Speech, OpenAI, Ollama, Claude Code, Windsurf' },
 	{ group: 'Backend', items: 'PHP, Laravel 7–13 (Livewire, Filament, Inertia), Python (intermediate), REST APIs, Supabase, job queues, MySQL' },
 	{ group: 'Frontend', items: 'JavaScript, TypeScript, Svelte 5, SvelteKit, React 19, HTML, CSS, Tailwind CSS, Bootstrap' },
-	{ group: 'Cloud & DevOps', items: 'Cloudflare (Workers, Pages, R2, Workers AI, Vectorize), Apache, Linux, Docker, Git, n8n, Postman' },
+	{ group: 'Cloud & DevOps', items: 'Cloudflare (Workers, Pages, R2, Workers AI, Vectorize), Apache, Linux, Docker, Git, n8n' },
 	{ group: 'Data & Visualisation', items: 'Metabase, D3.js, Highcharts, Chart.js, Power BI, Looker Studio, Leaflet' },
-	{ group: 'Product & Security', items: 'Stripe payments, role-based access control (RBAC), audit logs, 2FA, passkeys, PDF generation' }
+	{ group: 'Product & Security', items: 'Stripe payments, role-based access (RBAC), audit logs, 2FA, passkeys, PDF reports' }
 ];
 
 export const languages = 'Malay (native), English (professional)';
