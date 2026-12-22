@@ -22,6 +22,7 @@
 
 <script>
 	import { onMount } from 'svelte';
+	import PixelMark from '$lib/brand/PixelMark.svelte';
 
 	import { SITE_URL, CV_URL, RESUME_URL, summaries, skills, caseStudies, moreWork, experience, awards, education, contactLinks } from '$lib/content.js';
 
@@ -147,8 +148,8 @@
 
 	<header class="sticky top-0 z-30 border-b border-line bg-ink/85 backdrop-blur">
 		<div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-6">
-			<a href="#about" class="font-mono text-sm text-fg">
-				<span class="text-signal">~/</span>atikah<span class="text-dim">@ops</span>
+			<a href="#about" class="inline-flex items-center gap-2.5 font-mono text-sm text-fg" aria-label="Atikah, back to top">
+				<PixelMark class="h-6 w-auto text-fg" title="" /><span class="font-semibold tracking-[0.12em]">ATIKAH</span><span class="caret"></span>
 			</a>
 			<nav class="hidden items-center gap-6 font-mono text-xs text-muted md:flex" aria-label="Primary">
 				{#each navLinks as link}

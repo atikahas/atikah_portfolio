@@ -49,6 +49,22 @@ The portfolio hero links to `static/resume.pdf` and `static/cv.pdf`.
 
 The layout follows common ATS guidance: one column, contact details in the body (not in a page header), plain section names, job title, company and dates on separate lines, and acronyms spelled out once, e.g. "Retrieval-Augmented Generation (RAG)".
 
+## Brand
+
+The logo is a 5×7 pixel "A" whose last pixel is a cursor. Its geometry lives in `src/lib/brand/pixel.js`, and the site header, the resume and the asset script all read from it.
+
+```sh
+npm run brand     # rebuilds static/brand/*, static/favicon.svg, static/apple-touch-icon.png and static/og.png
+```
+
+`static/brand/` contains:
+- **Mark:** `atikah-mark.svg` for dark backgrounds, `atikah-mark-light.svg` for light ones.
+- **App icon:** `atikah-icon.svg` / `-512.png`.
+- **Horizontal logo:** `atikah-logo.svg`, `-light.svg`, `-on-dark.svg` / `.png`.
+- **Square logo:** `atikah-logo-stacked.svg` / `.png`, for profile pictures and covers.
+
+The text in the logo files is converted to outlines (IBM Plex Mono via opentype.js), so the files don't depend on installed fonts.
+
 ## Before going live
 
 Edit `src/lib/content.js`:

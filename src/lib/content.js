@@ -166,6 +166,8 @@ export const caseStudies = [
 ];
 
 export const moreWork = [
+	{ name: 'AGA Group website', what: 'Designed and maintain the group’s corporate website', stack: 'Laravel 12 · Tailwind · Cloudflare', link: 'https://agagroup.my' },
+	{ name: 'Aman Rimba website', what: 'Designed and maintain the website for a private residential estate', stack: 'Design · maintenance', link: 'https://amanrimba.com' },
 	{ name: 'Pavement asset management', what: 'Phase 1 system mockups for a public works agency: inspection forms, routines, and condition bands', stack: 'SvelteKit · React · shadcn' },
 	{ name: 'Magnus SSO', what: 'Single sign-on and CRUD admin builder for internal apps', stack: 'Laravel 12 · Laratrust' }
 ];

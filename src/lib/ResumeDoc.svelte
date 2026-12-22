@@ -9,6 +9,7 @@
 	import sans600 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2?url';
 	import sans700 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2?url';
 	import mono400 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
+	import PixelMark from '$lib/brand/PixelMark.svelte';
 
 	/** @type {{ variant: 'resume' | 'cv' }} */
 	let { variant } = $props();
@@ -55,10 +56,13 @@
 <div class="screen">
 	<article class="doc" class:cv={full}>
 		<header class="head">
-			<div>
+			<div class="who">
+				<PixelMark class="mark" cursor="#b45309" title="" />
+				<div>
 				<h1>{profile.name}</h1>
 				<p class="title">{profile.title}</p>
 				<p class="loc">{profile.location}</p>
+				</div>
 			</div>
 			<ul class="contacts">
 				{#each contacts as c}
@@ -125,7 +129,7 @@
 				<div class="item">
 					<h3>Other work</h3>
 					<ul>
-						{#each moreWork as w}<li>{w.name}: {plain(w.what)}.</li>{/each}
+						{#each moreWork as w}<li>{w.name}{#if w.link}{' ('}<a href={w.link}>{w.link.replace(/^https?:\/\//, '')}</a>{')'}{/if}: {plain(w.what)}.</li>{/each}
 					</ul>
 				</div>
 			{/if}
@@ -222,8 +226,20 @@
 		padding-bottom: 8px;
 		border-bottom: 2px solid var(--ink);
 	}
+	.who {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+	.who :global(.mark) {
+		flex-shrink: 0;
+		height: 12.5mm;
+		width: auto;
+		color: var(--accent);
+	}
 	h1 {
 		margin: 0;
+		white-space: nowrap;
 		font-size: 22pt;
 		font-weight: 600;
 		line-height: 1.1;
