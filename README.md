@@ -32,19 +32,32 @@ npm run build
 npx wrangler pages deploy build --project-name atikah-portfolio
 ```
 
+## Resume and CV
+
+The resume (`/resume`, 1 page) and the CV (`/cv`, 2 pages) use the same data as the portfolio. To regenerate the PDFs after changing any content:
+
+```sh
+npm run cv        # builds the site, prints /resume and /cv to static/*.pdf, then rebuilds
+```
+
+The portfolio hero links to `static/resume.pdf` and `static/cv.pdf`. The PDFs are single-column text, so ATS parsers can read them.
+
 ## Before going live
 
-Set these in `src/routes/+page.svelte`:
+Edit `src/lib/content.js`:
 
-| Constant | What it does |
+| Field | What it does |
 | --- | --- |
-| `SITE_URL` | Your domain, e.g. `https://atikah.dev`. LinkedIn and WhatsApp need an absolute URL to show the `static/og.png` preview. |
-| `CV_URL` | Set it to `/cv.pdf` after adding `static/cv.pdf`. This shows the **Download CV** button. |
-| `role` / `period` / `team` on each case study | Leave them empty to hide them. Fill them in to show the line under each project title. Look for `TODO(Atikah)`. |
+| `SITE_URL` | Your domain, e.g. `https://atikah.dev`. LinkedIn and WhatsApp need an absolute URL to show the `static/og.png` preview. It is also printed on the resume. |
+| `CV_URL` / `RESUME_URL` | The download buttons. Set either to `''` to hide it. |
+| `role` / `period` / `team` on each case study | Leave them empty to hide them. Fill them in to show the line on the site and on the resume. Look for `TODO(Atikah)`. |
 
 ## Where things live
 
-- `src/routes/+page.svelte` holds all the content (skills, case studies, awards, experience) as data at the top of the file, followed by the markup.
-- `src/app.css` holds the theme tokens. Dark is the default, and the light overrides sit under `[data-theme='light']`.
+- `src/lib/content.js` holds all the content (profile, skills, case studies, awards, experience, education, contacts). The portfolio, the resume and the CV all read from it.
+- `src/routes/+page.svelte` holds the portfolio layout.
+- `src/lib/ResumeDoc.svelte` holds the print layout shared by `/resume` and `/cv`.
+- `src/app.css` holds the site theme tokens. Dark is the default, and the light overrides sit under `[data-theme='light']`.
+- `scripts/make-cv.mjs` is the PDF generator. It uses headless Chrome, and you can set `CHROME_PATH` if Chrome is installed somewhere unusual.
 - `static/selected-project-img/` holds the case study screenshots.
 - `static/og.png` is the link preview image (1200×630).

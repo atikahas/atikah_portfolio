@@ -23,12 +23,7 @@
 <script>
 	import { onMount } from 'svelte';
 
-	// Set once the site has its own domain, e.g. 'https://atikah.dev'.
-	// LinkedIn and WhatsApp only show the preview image when its URL is absolute.
-	const SITE_URL = '';
-
-	// Drop a PDF at static/cv.pdf and set this to '/cv.pdf' to show the Download CV button.
-	const CV_URL = '';
+	import { SITE_URL, CV_URL, RESUME_URL, summaries, skills, caseStudies, moreWork, experience, awards, education, contactLinks } from '$lib/content.js';
 
 	const seo = {
 		title: 'Nurfatin Atikah · Full-Stack & AI Developer',
@@ -77,12 +72,6 @@
 		{ href: '#contact', label: 'Contact' }
 	];
 
-	const summaries = [
-		'Builds AI-powered products: image and video generation, RAG chatbots, and AI-assisted delivery.',
-		'Full-stack across Laravel, SvelteKit, and React, deployed on Cloudflare’s edge.',
-		'Focus areas: elections, infrastructure assets, healthcare, procurement, and data analytics.'
-	];
-
 	const terminal = [
 		{ cmd: 'whoami', out: 'nurfatin atikah · software developer' },
 		{ cmd: 'cat stack.txt', out: 'laravel  sveltekit  react  cloudflare  python' },
@@ -95,150 +84,6 @@
 		{ value: '7 → 1', label: 'claim documents merged into one PDF', note: 'JomPantau monthly packs' },
 		{ value: '2×', label: 'awards at MyRapid Hack 2023', note: 'Winner · Best Visualization' },
 		{ value: '30+', label: 'news outlets monitored', note: 'Beritafy risk console' }
-	];
-
-	const skills = [
-		{
-			title: 'AI Product Engineering',
-			description:
-				'Ships generative AI into paid products: image, video, and voice generation with prompt pipelines, queues, audit logs, and token-based credit billing.',
-			tools: ['Gemini', 'Veo', 'Google TTS', 'Laravel queues']
-		},
-		{
-			title: 'RAG & LLM Systems',
-			description:
-				'Chatbots that answer from document archives and cite sources. Self-hosted with hybrid retrieval and reranking, or serverless on Cloudflare: upload to R2, embed with Workers AI, search with Vectorize. OCR for scanned Malay and English PDFs.',
-			tools: ['Python', 'FastAPI', 'Qdrant', 'Ollama', 'Workers AI', 'Vectorize', 'OpenAI', 'Gemini']
-		},
-		{
-			title: 'AI-Assisted Development & Automation',
-			description:
-				'Works daily with Claude Code, using repo-level agent guidelines to move from mockup to production faster. Automates screenshots, PDF reports, and slide decks straight from the codebase.',
-			tools: ['Claude Code', 'CLAUDE.md', 'Puppeteer', 'dompdf', 'pptxgenjs']
-		},
-		{
-			title: 'Full-Stack Web',
-			description:
-				'Laravel 12/13 and SvelteKit 2 / Svelte 5 apps with Stripe payments, role-based access, passkeys, and SSO. Deployed on Cloudflare’s edge services.',
-			tools: ['Laravel', 'Livewire', 'Filament', 'Inertia + React', 'SvelteKit', 'Tailwind v4', 'Cloudflare Workers', 'Drizzle', 'MySQL']
-		},
-		{
-			title: 'Data Visualisation & Maps',
-			description:
-				'Dashboards that non-technical leaders can read: election and operations reporting, pavement asset monitoring, news risk monitoring, and site photos plotted on maps.',
-			tools: ['D3', 'Leaflet', 'Metabase', 'Highcharts']
-		},
-		{
-			title: 'Product Delivery & Digital Transformation',
-			description:
-				'Takes clients from manual paperwork to working systems: discovery, architecture, delivery, onboarding, and training for civic, healthcare, and enterprise teams.',
-			tools: ['Discovery', 'Mockups', 'Documentation', 'Training']
-		}
-	];
-
-	const caseStudies = [
-		{
-			name: 'RAG Halal Assistant',
-			// TODO(Atikah): fill in, then it shows under the title
-			role: '',
-			period: '',
-			team: 'with UTM',
-			kicker: 'Retrieval-augmented chatbot · In collaboration with UTM',
-			host: 'manahalal.com/knowledge',
-			link: 'https://manahalal.com/knowledge',
-			diagram: true,
-			problem:
-				'Answers about halal matters and official procedures are buried in long PDFs and government pages, many of them scanned, in Malay and English.',
-			built:
-				'A chatbot that answers from official documents and cites its sources, built with Universiti Teknologi Malaysia (UTM). UTM proposed a self-hosted pipeline: keyword and vector search run side by side, results are fused and reranked, and a local model writes the answer. I proposed a second, serverless option on Cloudflare: upload documents to R2, and a Worker extracts the text, embeds it with Workers AI, and indexes it in Vectorize, one index per topic. No servers to run.',
-			signals: ['Collaboration with UTM', 'My proposal: serverless on Cloudflare', 'OCR for scanned Malay PDFs'],
-			stack: ['Python', 'FastAPI', 'Qdrant', 'Ollama', 'React', 'Cloudflare Workers', 'Workers AI', 'Vectorize', 'R2']
-		},
-		{
-			name: 'SenangViral',
-			// TODO(Atikah): fill in, then it shows under the title
-			role: '',
-			period: '',
-			team: '',
-			kicker: 'AI Creator Studio · Generative media',
-			host: 'senangviral.plitix.com',
-			link: 'https://senangviral.plitix.com',
-			image: '/selected-project-img/senangviral.jpg',
-			alt: 'SenangViral landing page: type an idea, AI generates the image or video',
-			problem: 'Small businesses and creators want content that travels, but most of them can’t design and can’t wait on a designer.',
-			built:
-				'An AI creator studio where users type an idea and get images, text-to-video and image-to-video clips, lip-sync, storyboards, and voiceovers. Gemini, Veo, and Google TTS run behind dedicated job queues, and a credit ledger with monthly plans meters every generation.',
-			signals: ['7 dedicated generation queues', 'Credit plans from RM59/month', 'Bilingual BM / EN'],
-			stack: ['Laravel 12', 'Livewire + Volt', 'Flux UI', 'Gemini', 'Veo', 'Google TTS']
-		},
-		{
-			name: 'SenangViral Edisi Politik',
-			// TODO(Atikah): fill in, then it shows under the title
-			role: '',
-			period: '',
-			team: '',
-			kicker: 'Campaign visuals · Built for non-technical users',
-			host: 'senangviral-politik.plitix.com',
-			link: 'https://senangviral-politik.plitix.com',
-			image: '/selected-project-img/senangviral-politik.jpg',
-			alt: 'SenangViral Edisi Politik playground with a prompt on the left and a generated voting-reminder poster on the right',
-			problem:
-				'Campaign teams, including older volunteers, need posters and short videos fast, but most AI tools expect them to pick models, settings, and write prompts from scratch.',
-			built:
-				'A separate, simplified product: one playground with Input and Result side by side, and no model settings. Upload images and it edits them; leave it empty and it generates from text. Video runs in three steps (prompt, storyboard for approval, then video), so credit isn’t spent on a clip nobody agreed to. Ready-made templates and a prompt enhancer help first-time users.',
-			signals: ['Model picked automatically', 'Storyboard approval before video', '1 free image, then prepaid top-up'],
-			stack: ['Laravel 12', 'Livewire 3', 'Tailwind v4', 'Atlas Cloud API', 'SenangPay']
-		},
-		{
-			name: 'AskDoctor',
-			// TODO(Atikah): fill in, then it shows under the title
-			role: '',
-			period: '',
-			team: '',
-			kicker: 'Telehealth platform · Clinics & hospitals',
-			host: 'admin · dashboard',
-			image: '/selected-project-img/askdoctor.webp',
-			alt: 'AskDoctor admin dashboard with schedule and booking pipeline (demo data)',
-			problem: 'Clinics ran bookings, payments, questionnaires, and doctor payouts across separate tools.',
-			built:
-				'One platform where patients find a doctor, pay online, answer a health questionnaire, and meet by Google Meet, Zoom, or WhatsApp. Staff get calendars, clinical notes, prescription PDFs, payouts with commission, a role matrix, and an audit log.',
-			signals: ['Stripe payments and refunds', 'Role-view matrix', 'Passkeys and 2FA'],
-			stack: ['Laravel 13', 'Inertia', 'React 19', 'shadcn/ui', 'Stripe']
-		},
-		{
-			name: 'JomPantau',
-			// TODO(Atikah): fill in, then it shows under the title
-			role: '',
-			period: '',
-			team: '',
-			kicker: 'Digital transformation · Maintenance contractors',
-			host: 'jompantau · brochure',
-			image: '/selected-project-img/jompantau.jpg',
-			alt: 'JomPantau brochure in Malay: "Gambar tapak masuk, laporan PBT keluar", with a seven-part monthly claim pack',
-			problem:
-				'Every month, contractors assembled council claim packs by hand: photos, letters, invoices, and checklists in the council’s official layout.',
-			built:
-				'Contractors upload before-and-after site photos and a few numbers. JomPantau fills the repeated fields from company, tender, and council data, formats everything in Malay, and outputs one ready-to-send PDF. An on-site app captures photos with location data.',
-			signals: ['7 documents → 1 PDF', 'Multi-tenant, OTP sign-in', 'Admin and on-site apps'],
-			stack: ['Laravel 12', 'Filament 4', 'Livewire', 'dompdf', 'Leaflet']
-		},
-		{
-			name: 'Beritafy',
-			// TODO(Atikah): fill in, then it shows under the title
-			role: '',
-			period: '',
-			team: '',
-			kicker: 'News monitoring · Risk briefings',
-			host: 'beritafy.pages.dev',
-			link: 'https://beritafy.pages.dev',
-			image: '/selected-project-img/beritafy.jpg',
-			alt: 'Beritafy live Malaysian news stream',
-			problem: 'Stakeholders needed early warning when coverage across dozens of Malaysian outlets turned risky.',
-			built:
-				'A newsroom console that tracks 30+ outlets, maps keywords to risk levels, and briefs stakeholders through dashboards and email digests.',
-			signals: ['30+ outlets tracked', 'Keyword → risk levels', 'Email digests'],
-			stack: ['SvelteKit', 'Cloudflare', 'MySQL']
-		}
 	];
 
 	const ragModes = [
@@ -254,7 +99,7 @@
 			]
 		},
 		{
-			label: 'B · serverless on cloudflare — my proposal',
+			label: 'B · serverless on cloudflare — proposed & built by me',
 			runtime: ['r2', 'workers ai', 'vectorize'],
 			steps: [
 				{ step: 'Upload', detail: 'R2 bucket' },
@@ -263,11 +108,6 @@
 				{ step: 'Index', detail: 'Vectorize · per topic' }
 			]
 		}
-	];
-
-	const moreWork = [
-		{ name: 'Pavement asset management', what: 'Phase 1 system mockups for a public works agency: inspection forms, routines, and condition bands', stack: 'SvelteKit · React · shadcn' },
-		{ name: 'Magnus SSO', what: 'Single sign-on and CRUD admin builder for internal apps', stack: 'Laravel 12 · Laratrust' }
 	];
 
 	const workflow = [
@@ -287,50 +127,6 @@
 			title: 'Hand over properly',
 			body: 'User guides, comparison docs, and slide decks come out of the same repo, so clients get training material on launch day.'
 		}
-	];
-
-	const experience = [
-		{
-			company: 'AGA Touch (M) Sdn Bhd',
-			role: 'Software Developer, IT Technical',
-			period: '2021-09 → now',
-			points: [
-				'Builds generative AI, RAG, and data products for election, healthcare, infrastructure, and contractor clients.',
-				'Migrated core platforms from Laravel 7 to 12 and introduced modular security patterns.',
-				'Rolled out dashboards and training for election, charity, and tender teams across Southeast Asia.',
-				'Won Winner and Best Visualization at MyRapid Hack 2023 (Rapid Bus × UTM) with the AGA team.',
-				'Took part in the ASEAN GeoAI Fusion 2026 bootcamp.'
-			]
-		},
-		{
-			company: 'G3 Global Berhad',
-			role: 'Data Analyst Intern',
-			period: '2021-03 → 2021-08',
-			points: ['Prepared executive dashboards using Python, SQL, and Metabase.', 'Supported Laravel-based initiatives with workflow reviews and QA.']
-		}
-	];
-
-	const awards = [
-		{
-			titles: ['Winner', 'Best Visualization'],
-			event: 'MyRapid Hack 2023 · Rapid Bus × UTM Data Hackathon',
-			category: 'Public Sector & Industries category',
-			detail:
-				'An 11-day data hackathon on urban mobility, run by Rapid Bus (rapidKL, Prasarana) with Universiti Teknologi Malaysia. 69 participants in 23 teams. Won both awards with the AGA team.',
-			date: '2023-09-24',
-			link: 'https://agagroup.my/overview',
-			linkLabel: 'agagroup.my'
-		}
-	];
-
-	const education = [
-		{ program: "Bachelor's Degree · Computer Science (Software Engineering)", institution: 'University Malaysia Pahang', period: '2017 – 2021' }
-	];
-
-	const contactLinks = [
-		{ label: 'email', value: 'atikahsubari@gmail.com', href: 'mailto:atikahsubari@gmail.com' },
-		{ label: 'whatsapp', value: '@atikahas', hint: 'search username' },
-		{ label: 'linkedin', value: 'linkedin.com/in/atikahsubari', href: 'https://www.linkedin.com/in/atikahsubari' }
 	];
 
 	const pad = (n) => String(n).padStart(2, '0');
@@ -417,10 +213,12 @@
 				</ul>
 				<div class="flex flex-wrap gap-3">
 					<a class="rounded-md bg-signal px-5 py-2.5 text-sm font-semibold text-on-signal transition hover:brightness-110" href="#work">View case studies</a>
-					{#if CV_URL}
-						<a class="rounded-md border border-line-strong px-5 py-2.5 text-sm font-semibold text-fg transition hover:border-fg" href={CV_URL} download>Download CV ↓</a>
+					{#if RESUME_URL}
+						<a class="rounded-md border border-line-strong px-5 py-2.5 text-sm font-semibold text-fg transition hover:border-fg" href={RESUME_URL} download="Nurfatin-Atikah-Resume.pdf">Resume ↓</a>
 					{/if}
-					<a class="rounded-md border border-line-strong px-5 py-2.5 text-sm font-semibold text-fg transition hover:border-fg" href="#workflow">How I build with AI</a>
+					{#if CV_URL}
+						<a class="rounded-md border border-line-strong px-5 py-2.5 text-sm font-semibold text-fg transition hover:border-fg" href={CV_URL} download="Nurfatin-Atikah-CV.pdf">Full CV ↓</a>
+					{/if}
 				</div>
 			</div>
 
