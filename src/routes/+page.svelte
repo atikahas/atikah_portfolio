@@ -1,13 +1,41 @@
 <svelte:head>
-	<title>Atikah · Full-Stack & AI Developer</title>
-	<meta
-		name="description"
-		content="Portfolio of Nurfatin Atikah, a full-stack and AI developer building Laravel and SvelteKit platforms, RAG systems, geospatial dashboards, and generative AI products for civic and enterprise teams."
-	/>
+	<title>{seo.title}</title>
+	<meta name="description" content={seo.description} />
+
+	<!-- Link previews (LinkedIn, WhatsApp, X, Slack) -->
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content={seo.title} />
+	<meta property="og:description" content={seo.description} />
+	<meta property="og:image" content={seo.image} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="Nurfatin Atikah, Full-Stack & AI Developer" />
+	{#if SITE_URL}
+		<meta property="og:url" content={SITE_URL} />
+		<link rel="canonical" href={SITE_URL} />
+	{/if}
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={seo.title} />
+	<meta name="twitter:description" content={seo.description} />
+	<meta name="twitter:image" content={seo.image} />
 </svelte:head>
 
 <script>
 	import { onMount } from 'svelte';
+
+	// Set once the site has its own domain, e.g. 'https://atikah.dev'.
+	// LinkedIn and WhatsApp only show the preview image when its URL is absolute.
+	const SITE_URL = '';
+
+	// Drop a PDF at static/cv.pdf and set this to '/cv.pdf' to show the Download CV button.
+	const CV_URL = '';
+
+	const seo = {
+		title: 'Nurfatin Atikah · Full-Stack & AI Developer',
+		description:
+			'Full-stack and AI developer in Malaysia building Laravel and SvelteKit platforms, RAG chatbots, and generative AI products for civic, healthcare, and enterprise teams.',
+		image: `${SITE_URL}/og.png`
+	};
 
 	let menuOpen = $state(false);
 	let theme = $state('dark');
@@ -52,7 +80,7 @@
 	const summaries = [
 		'Builds AI-powered products: image and video generation, RAG chatbots, and AI-assisted delivery.',
 		'Full-stack across Laravel, SvelteKit, and React, deployed on Cloudflare’s edge.',
-		'Focus areas: elections, infrastructure assets, healthcare, procurement, and geospatial analytics.'
+		'Focus areas: elections, infrastructure assets, healthcare, procurement, and data analytics.'
 	];
 
 	const terminal = [
@@ -111,6 +139,10 @@
 	const caseStudies = [
 		{
 			name: 'RAG Halal Assistant',
+			// TODO(Atikah): fill in, then it shows under the title
+			role: '',
+			period: '',
+			team: 'with UTM',
 			kicker: 'Retrieval-augmented chatbot · In collaboration with UTM',
 			host: 'manahalal.com/knowledge',
 			link: 'https://manahalal.com/knowledge',
@@ -124,6 +156,10 @@
 		},
 		{
 			name: 'SenangViral',
+			// TODO(Atikah): fill in, then it shows under the title
+			role: '',
+			period: '',
+			team: '',
 			kicker: 'AI Creator Studio · Generative media',
 			host: 'senangviral.plitix.com',
 			link: 'https://senangviral.plitix.com',
@@ -137,6 +173,10 @@
 		},
 		{
 			name: 'SenangViral Edisi Politik',
+			// TODO(Atikah): fill in, then it shows under the title
+			role: '',
+			period: '',
+			team: '',
 			kicker: 'Campaign visuals · Built for non-technical users',
 			host: 'senangviral-politik.plitix.com',
 			link: 'https://senangviral-politik.plitix.com',
@@ -151,6 +191,10 @@
 		},
 		{
 			name: 'AskDoctor',
+			// TODO(Atikah): fill in, then it shows under the title
+			role: '',
+			period: '',
+			team: '',
 			kicker: 'Telehealth platform · Clinics & hospitals',
 			host: 'admin · dashboard',
 			image: '/selected-project-img/askdoctor.webp',
@@ -163,6 +207,10 @@
 		},
 		{
 			name: 'JomPantau',
+			// TODO(Atikah): fill in, then it shows under the title
+			role: '',
+			period: '',
+			team: '',
 			kicker: 'Digital transformation · Maintenance contractors',
 			host: 'jompantau · brochure',
 			image: '/selected-project-img/jompantau.jpg',
@@ -176,6 +224,10 @@
 		},
 		{
 			name: 'Beritafy',
+			// TODO(Atikah): fill in, then it shows under the title
+			role: '',
+			period: '',
+			team: '',
 			kicker: 'News monitoring · Risk briefings',
 			host: 'beritafy.pages.dev',
 			link: 'https://beritafy.pages.dev',
@@ -272,15 +324,13 @@
 	];
 
 	const education = [
-		{ program: "Bachelor's Degree · Computer Science (Software Engineering)", institution: 'University Malaysia Pahang', period: '2017 – 2021' },
-		{ program: 'Foundation in Biology Science', institution: 'Penang Matriculation College', period: '2016 – 2017' }
+		{ program: "Bachelor's Degree · Computer Science (Software Engineering)", institution: 'University Malaysia Pahang', period: '2017 – 2021' }
 	];
 
 	const contactLinks = [
 		{ label: 'email', value: 'atikahsubari@gmail.com', href: 'mailto:atikahsubari@gmail.com' },
 		{ label: 'whatsapp', value: '@atikahas', hint: 'search username' },
-		{ label: 'linkedin', value: 'linkedin.com/in/atikahsubari', href: 'https://www.linkedin.com/in/atikahsubari' },
-		{ label: 'github', value: 'github.com/atikahas', href: 'https://github.com/atikahas' }
+		{ label: 'linkedin', value: 'linkedin.com/in/atikahsubari', href: 'https://www.linkedin.com/in/atikahsubari' }
 	];
 
 	const pad = (n) => String(n).padStart(2, '0');
@@ -351,9 +401,12 @@
 					<span class="h-1.5 w-1.5 rounded-full bg-ok"></span>
 					Full-stack & AI developer · Klang, MY
 				</p>
-				<h1 class="text-4xl font-semibold leading-[1.08] tracking-tight text-fg md:text-6xl">
-					Builds reliable tools for teams <span class="text-signal">on the ground.</span>
-				</h1>
+				<div class="space-y-3">
+					<h1 class="text-5xl font-semibold leading-[1.02] tracking-tight text-fg md:text-7xl">Nurfatin Atikah</h1>
+					<p class="text-2xl font-medium leading-snug tracking-tight text-muted md:text-3xl">
+						Builds reliable tools for teams <span class="text-signal">on the ground.</span>
+					</p>
+				</div>
 				<ul class="space-y-3 text-[15px] text-muted">
 					{#each summaries as item}
 						<li class="flex gap-3">
@@ -364,6 +417,9 @@
 				</ul>
 				<div class="flex flex-wrap gap-3">
 					<a class="rounded-md bg-signal px-5 py-2.5 text-sm font-semibold text-on-signal transition hover:brightness-110" href="#work">View case studies</a>
+					{#if CV_URL}
+						<a class="rounded-md border border-line-strong px-5 py-2.5 text-sm font-semibold text-fg transition hover:border-fg" href={CV_URL} download>Download CV ↓</a>
+					{/if}
 					<a class="rounded-md border border-line-strong px-5 py-2.5 text-sm font-semibold text-fg transition hover:border-fg" href="#workflow">How I build with AI</a>
 				</div>
 			</div>
@@ -475,6 +531,15 @@
 						<div class={`md:col-span-5 ${i % 2 === 1 ? 'md:order-1' : ''}`}>
 							<p class="font-mono text-xs text-dim"><span class="text-signal">{pad(i + 1)}</span> / {pad(caseStudies.length)} · {cs.kicker}</p>
 							<h3 class="mt-2 text-2xl font-semibold tracking-tight text-fg">{cs.name}</h3>
+							{#if cs.role || cs.period || cs.team}
+								<dl class="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px]">
+									{#each [['role', cs.role], ['when', cs.period], ['team', cs.team]] as [k, v]}
+										{#if v}
+											<div class="flex gap-1.5"><dt class="text-dim">{k}</dt><dd class="text-fg">{v}</dd></div>
+										{/if}
+									{/each}
+								</dl>
+							{/if}
 
 							<dl class="mt-5 space-y-4 text-sm leading-relaxed">
 								<div>

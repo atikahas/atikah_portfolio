@@ -1,38 +1,50 @@
-# sv
+# atikah_portfolio
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Personal portfolio of Nurfatin Atikah, a full-stack and AI developer. It is a single static page built with SvelteKit 2 (Svelte 5), Tailwind CSS v4, and IBM Plex fonts. It has dark and light themes.
 
-## Creating a project
+## Develop
 
-If you're seeing this, you've probably already done this step. Congrats!
-
-```bash
-# create a new project in the current directory
-npx sv create
-
-# create a new project in my-app
-npx sv create my-app
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```bash
+```sh
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+## Build
 
-To create a production version of your app:
+```sh
+npm run build     # writes static files to build/
+npm run preview   # serves build/ locally
+```
 
-```bash
+The site uses `@sveltejs/adapter-static` and prerenders every page, so any static host can serve `build/`.
+
+## Deploy to Cloudflare Pages
+
+Option 1, from the Cloudflare dashboard: connect this repo and use these settings:
+- Framework preset: SvelteKit
+- Build command: `npm run build`
+- Output directory: `build`
+
+Option 2, from the CLI:
+
+```sh
 npm run build
+npx wrangler pages deploy build --project-name atikah-portfolio
 ```
 
-You can preview the production build with `npm run preview`.
+## Before going live
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Set these in `src/routes/+page.svelte`:
+
+| Constant | What it does |
+| --- | --- |
+| `SITE_URL` | Your domain, e.g. `https://atikah.dev`. LinkedIn and WhatsApp need an absolute URL to show the `static/og.png` preview. |
+| `CV_URL` | Set it to `/cv.pdf` after adding `static/cv.pdf`. This shows the **Download CV** button. |
+| `role` / `period` / `team` on each case study | Leave them empty to hide them. Fill them in to show the line under each project title. Look for `TODO(Atikah)`. |
+
+## Where things live
+
+- `src/routes/+page.svelte` holds all the content (skills, case studies, awards, experience) as data at the top of the file, followed by the markup.
+- `src/app.css` holds the theme tokens. Dark is the default, and the light overrides sit under `[data-theme='light']`.
+- `static/selected-project-img/` holds the case study screenshots.
+- `static/og.png` is the link preview image (1200×630).
